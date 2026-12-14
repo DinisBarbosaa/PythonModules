@@ -41,12 +41,6 @@ Requirements & Standards
 
 • Python Version: Python 3.10+
 • Code Style: Strictly adheres to flake8 / PEP 8 linting standards and static type annotations (mypy) as required by 42 evaluation norms.
-
-Usage
-
-1. Clone the repository:bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
 Use code with caution.
 2. Run any individual exercise:bash
 python3 module_00/ex0/exercise_name.py
