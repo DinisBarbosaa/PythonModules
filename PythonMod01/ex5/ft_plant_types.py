@@ -1,10 +1,13 @@
 DEFAULT_GROWTH = 0.5
-DAYS_IN_WEEK = 7
 DECIMALS = 1
-MIN_HEIGHT = 1
+MIN_HEIGHT = 0
 MIN_AGE = 0
-DEFAULT_HEIGHT = MIN_HEIGHT
+DEFAULT_HEIGHT = 0.0
 DEFAULT_AGE = MIN_AGE
+DEFAULT_NUTRITION = 0
+NUTRITION_STEP = 1
+SIMULATION_DAYS = 20
+
 
 class Plant:
     def __init__(self, name, height, days, growth=DEFAULT_GROWTH):
@@ -27,13 +30,13 @@ class Plant:
 
     def set_height(self, value):
         if value < MIN_HEIGHT:
-            print(f"Error: {value} is not a possible height")
+            print(f"{self._name}: Error, height can't be negative")
             return
-        self._height = value
+        self._height = value * 1.0
 
     def set_age(self, value):
         if value < MIN_AGE:
-            print(f"Error: {value} is not a possible age")
+            print(f"{self._name}: Error, age can't be negative")
             return
         self._days = value
 
@@ -44,18 +47,84 @@ class Plant:
         return self._days
 
 
-def main():
-    plants = [
-		Plant("Rose", 25.0, 30),
-			Plant("Oak", 200.0, 365),
-			Plant("Cactus", 5.0, 90),
-			Plant("Sunflower", 80.0, 45),
-			Plant("Fern", 15.0, 120),
-	]
+class Flower(Plant):
+    def __init__(self, name, height, days, color):
+        super().__init__(name, height, days)
+        self._color = color
+        self._has_bloomed = False
 
-    for plant in plants:
-        print("Created: ", end = "")
-        plant.show()
+    def bloom(self):
+        self._has_bloomed = True
+
+    def show(self):
+        super().show()
+        print(f" Color: {self._color}")
+        if self._has_bloomed:
+            print(f" {self._name} is blooming beautifully!")
+        else:
+            print(f" {self._name} has not bloomed yet")
+
+
+class Tree(Plant):
+    def __init__(self, name, height, days, trunk_diameter):
+        super().__init__(name, height, days)
+        self._trunk_diameter = trunk_diameter
+
+    def produce_shade(self):
+        print(f"Tree {self._name} now produces a shade of "
+              f"{round(self._height, DECIMALS)}cm long and "
+              f"{round(self._trunk_diameter, DECIMALS)}cm wide.")
+
+    def show(self):
+        super().show()
+        print(f" Trunk diameter: {round(self._trunk_diameter, DECIMALS)}cm")
+
+
+class Vegetable(Plant):
+    def __init__(self, name, height, days, harvest_season,
+                 growth=DEFAULT_GROWTH):
+        super().__init__(name, height, days, growth)
+        self._harvest_season = harvest_season
+        self._nutritional_value = DEFAULT_NUTRITION
+
+    def age(self):
+        super().age()
+        self._nutritional_value += NUTRITION_STEP
+
+    def grow(self):
+        super().grow()
+        self._nutritional_value += NUTRITION_STEP
+
+    def show(self):
+        super().show()
+        print(f" Harvest season: {self._harvest_season}")
+        print(f" Nutritional value: {self._nutritional_value}")
+
+
+def main():
+    print("=== Garden Plant Types ===")
+
+    print("=== Flower")
+    rose = Flower("Rose", 15.0, 10, "red")
+    rose.show()
+    print("[asking the rose to bloom]")
+    rose.bloom()
+    rose.show()
+
+    print("\n=== Tree")
+    oak = Tree("Oak", 200.0, 365, 5.0)
+    oak.show()
+    print("[asking the oak to produce shade]")
+    oak.produce_shade()
+
+    print("\n=== Vegetable")
+    tomato = Vegetable("Tomato", 5.0, 10, "April", 2.1)
+    tomato.show()
+    print(f"[make tomato grow and age for {SIMULATION_DAYS} days]")
+    for _ in range(SIMULATION_DAYS):
+        tomato.grow()
+        tomato.age()
+    tomato.show()
 
 
 if __name__ == "__main__":
