@@ -1,4 +1,5 @@
 DEFAULT_GROWTH = 0.5
+DECIMALS = 1
 
 class Plant:
     def __init__(self, name, height, days, growth = DEFAULT_GROWTH):
